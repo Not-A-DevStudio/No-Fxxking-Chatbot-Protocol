@@ -1,0 +1,195 @@
+ 
+% 免责声明：
+% 本文件的作者并非持有相关执业资格的注册律师。本文件中的内容仅供参考，不构成任何形式的法律建议。
+% 您不应依据本文件中的信息作出或避免作出任何法律相关决定。如需针对具体法律问题的专业意见，请务必
+% 咨询具备执业资格的法律专业人士。作者及本文件发布方不对因使用本文件内容而产生的任何直接或间接责
+% 任或损失负责。 
+% 
+% Disclaimer:
+% The author of this document is not a licensed attorney or a qualified lawyer in 
+% any relevant jurisdiction. The information contained in this document is for 
+% general informational purposes only and does not constitute legal advice of any 
+% kind. You should not act or refrain from acting based on this document without 
+% seeking independent professional legal counsel from a qualified lawyer regarding 
+% your specific situation. The author and the publisher of this document assume no 
+% responsibility or liability for any loss or damage arising directly or indirectly 
+% from the use of this document.
+% 
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.4em}
+\setlist[enumerate]{leftmargin=2em,itemsep=0.35em,topsep=0.35em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{第 \thepage 页（共\pageref{LastPage}页）}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{第 \thepage 页（共\pageref{LastPage}页）}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\renewcommand{\arraystretch}{1.5}
+
+\title{\bfseries 人工智能合理使用与协作合作协议}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE\bfseries 人工智能合理使用与协作合作协议}
+
+    \vspace{0.8em}
+
+\end{center}
+
+\vspace{0.8em}
+
+\section*{第一条\ 协议双方}
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+\raggedright
+\textbf{甲方：}\par
+身份证号：\rule{4.5cm}{0.5pt}\par
+联系方式：\rule{4.5cm}{0.5pt}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\raggedright
+\textbf{乙方：}\par
+身份证号：\rule{4.5cm}{0.5pt}\par
+联系方式：\rule{4.5cm}{0.5pt}
+\end{minipage}
+
+\noindent 甲、乙双方经平等协商，就协作项目中人工智能工具的合理使用规则达成如下协议，以资共同遵守。
+
+
+\section*{第二条\ 前言}
+人工智能工具正在重塑协作方式，但工具不能替代人的判断、责任与专业判断。为保障协作产出的质量、可维护性及相关参与者的正当权益，双方同意将《人工智能使用公约》（No Fxxking Chatbot Protocol，简称 NFCP 1.0）的核心规范纳入本协议条款。除双方另有书面约定外，本协议项下所有协作行为均受下述条款约束。
+
+\section*{第三条\ 定义}
+本协议所用关键术语定义如下：
+\begin{description}[font=\normalfont\bfseries, leftmargin=2cm, style=nextline]
+\item[Chatbot（网页对话机器人）] 指通过浏览器页面以逐轮对话形式直接使用的 AI 界面
+  （如 ChatGPT 网页版、Claude.ai 等），其特点是上下文窗口不稳定，且通常缺乏版本控制与
+  工程集成能力。该术语亦包括由 OpenClaw 及类似框架驱动的聊天机器人，其特征与前述网页
+  对话机器人一致。
+\item[低能力大语言模型] 指在公认的代码生成、逻辑推理、长文本一致性等基准中显著落后于
+  当前主流水平，且在生产环境中频繁产生不可靠结果的模型。具体品牌不限，但包括经双方共
+  同认定能力不足的模型。
+\item[AI 原始输出] 指从任何 AI 模型直接获取的、未经人工筛选、编辑、整合或验证的文本、
+    代码、图像等内容。
+\item[未经验证的第三方服务] 指以“某某中转”“Claude 官网 API 中转”“直连官网”“某某论文
+  一键生成”等名义推广，但缺乏公开安全审计、运营主体不明、域名或资质可疑，或未明确完
+  成 ICP 备案的小型网站或代理服务。
+\item[传统协作工具] 指 Git、SVN、Mercurial 等具备明确版本历史、变更追溯及多人合并机制
+  的成熟版本控制系统。
+\end{description}
+
+\section*{第四条\ 协议正文}
+\subsection*{第1条\ 适用前提}
+本协议自双方签署之日起生效。双方确认已阅读并理解全部条款，同意受其约束。任一方如对任何
+条款持有异议，应在签署前书面提出，并由双方另行协商修改；一经签署，即视为无保留接受。本
+协议的任何修改或补充，均须经双方书面确认后方可生效。
+
+\subsection*{第2条\ 连续性任务禁用对话机器人}
+  对于上下文质量要求高、前后依赖性强的连续性任务——包括但不限于：
+  \begin{enumerate}[label=2.\arabic*]
+    \item 代码编辑、重构与架构设计；
+    \item 学术论文、技术文档、法律文书等长篇撰写。
+\end{enumerate}
+  责任人不得使用对话机器人直接参与实际任务成果的形成。建议使用具备工程集成能力的 API、
+  IDE 插件或可审计的本地工具链。
+\subsection*{第3条\ 关键任务禁用低能力模型}
+  对于代码编辑、代码架构、系统安全策略等直接影响项目质量与安全的关键任务，
+  禁止使用前文定义的“低能力大语言模型”。选型时应优先考虑在相应任务中经验证的高能力
+  模型，并对生成结果进行审慎复核。
+
+\subsection*{第4条\ 交付前的人工筛选义务}
+  向协作方提交任何工作产物时，不得直接提交未经处理的 AI 原始输出。提供方
+  应至少完成一轮人工筛选、编辑与核实，确保所交付内容已体现其专业判断，且可对其正确性、
+  合理性与表达风格负责。
+
+\subsection*{第5条\ 禁止强推未验证的第三方服务；费用不共摊}
+  任何一方不得以“效率更高”“更便宜”等理由，要求其他协作者注册或付费使用前述“未经验
+  证的第三方服务”。由此类服务产生的订阅费、API 调用费等各项支出，均由提出要求方全额承
+  担，不得列入共同开支分摊。
+
+\subsection*{第6条\ 保持人类心智主权}
+  任何协作者不得将 AI 模型输出视为不可质疑的绝对权威，不得放弃独立核查与批判性思考。
+  AI 仅为辅助工具，不得替代使用者的独立判断。因盲目采纳 AI 建议而导致的错误、事故或合
+  规问题，由该协作者承担主要责任。
+
+\subsection*{第7条\ 多人协作强制使用传统版本控制}
+  凡需要多人并行开发的场景，必须使用 Git 等传统协作工具进行版本管理。
+  禁止仅通过聊天记录、网盘直传或 AI 对话生成的“共享链接”进行代码或文档的合并与同步。
+
+\subsection*{第8条\ 禁止以“问 AI”替代正面回答}
+  在任务细节讨论、方案评审、问题定位等交流环节，责任人对协作者的合理提问
+  应当给出明确且基于自身认知的回答。不得以“你去问 AI”“问 ChatGPT 就行”等说辞消极应
+  付；任何后续 AI 查询的结果，仍须遵守前述第 3 条（人工筛选）及第 6 条（独立判断）之规
+  定。
+
+\subsection*{第9条\ AI 参与标识}
+  凡交付物中有任何部分由 AI 生成或改写，提供方应以注释、提交信息或文档元数据等形式明确
+  标识。对超过 30\% 内容由 AI 初始生成的交付物，提供方应在交接时主动说明。
+
+\subsection*{第10条\ 安全与合规审查}
+  涉及身份认证、加密实现、支付逻辑、医疗或安全关键系统的代码及配置，未经人类专家逐行
+  审查，不得直接采用 AI 输出。相关审查记录应随提交一并留存。
+
+\subsection*{第11条\ 违约与终止}
+  任一方如实质违反本公约，特别是第 1、2、3、5、7 条，且经书面提醒后未在合理期限内纠
+  正的，其他方有权立即中止与该方的协作关系，并保留追索因此造成的直接损失的权利。情节
+  较轻但屡次违规的，累计三次视为实质违反。
+\section*{第五条\ 豁免}
+经双方协商一致，并在不违反本协议基本原则的前提下，特定情形可适用以下豁免：
+\subsection*{第1条\ 豁免条款}
+\begin{enumerate}[label=1.\arabic*]
+    \item \textbf{项目决策前的探索性使用} \\
+    在项目正式决策之前，任何一方均可使用对话机器人进行初步想法探索、头脑风暴或技术方案对比，但对话机器人不得直接修改项目的任何代码、文档或配置文件。其输出仅供参考，不得未经人工审核直接作为决策依据或实施方案。
+    \item \textbf{独立研究与非协作场景} \\
+    在独立研究、个人学习或明确不进入协作交付链的任务中，任何一方可不受本协议正文第1条、第2条的限制。但此类未经审查的 AI 生成内容不得直接纳入本协议项下的协作交付物，进入协作环节前仍应履行第3条的人工筛选义务。
+    \item \textbf{低风险孤立任务的有限豁免} \\
+    对不涉及核心业务逻辑、安全或合规的简单、孤立任务（如格式化代码片段、生成非安全关键样板代码、查询公开 API 语法等），经另一方事先书面（包括即时消息）确认后，可酌情使用低能力模型。生成结果仍须遵守第3条的人工筛选义务，且提供方应在交付时明确说明所使用的模型及适用范围。
+    \item \textbf{豁免的保留条款} \\
+    在任何豁免情形下，本协议正文第5条、第6条及第7条仍完全适用。第8条 AI 参与标识义务不因豁免而免除，提供方应如实标注生成内容来源。
+\end{enumerate}
+
+\section*{第六条\ 责任限制与免责声明}
+本协议系双方协作行为的自律性约定，不构成任何形式的法律、技术或安全建议。在遵守本协议的前提下，双方仍应自行承担因其选择 AI 工具、审核不足或判断失误而导致的全部风险与损失。协议任何一方均不对因理解偏差、AI 输出错误或协作纠纷引起的间接损失或连带责任承担责任，但故意或重大过失情形除外。
+
+\section*{第七条\ 其他}
+本协议一式两份，甲乙双方各执一份，具有同等法律效力。因本协议引起或与本协议有关的任何争议，双方应首先友好协商解决；协商不成的，任何一方均可向甲方所在地有管辖权的人民法院提起诉讼。
+
+\vspace{1.8cm}
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+\raggedright
+\textbf{甲方（签章）：}\par
+\vspace{0.9cm}
+代表（签字）：\rule{4.0cm}{0.5pt}\par
+日期：\rule{4.0cm}{0.5pt}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\raggedright
+\textbf{乙方（签章）：}\par
+\vspace{0.9cm}
+代表（签字）：\rule{4.0cm}{0.5pt}\par
+日期：\rule{4.0cm}{0.5pt}
+\end{minipage}
+
+\end{document}
