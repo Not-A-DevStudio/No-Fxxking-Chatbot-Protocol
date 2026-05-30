@@ -1,0 +1,19 @@
+# Ignore LaTeX build artifacts
+tex/**
+!tex/*.tex
+
+# Ignore generated PDFs
+**/*.pdf
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore OS files
+.DS_Store
+
+# Ignore AI Agent files
+.claude/
+./agents/
+CLAUDE.md
+AGENT.md
